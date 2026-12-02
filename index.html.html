@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Exam</title>
+<style>body{font-family:Arial;background:#eef2ff;padding:12px}.card{max-width:750px;margin:auto;background:#fff;border-radius:14px;padding:20px}input,button{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}button{background:#1e3a8a;color:#fff;border:none;font-weight:bold}.opt{border:1px solid #ddd;padding:12px;border-radius:10px;margin:8px 0;cursor:pointer}.opt.sel{background:#dbeafe}.hide{display:none}.top{display:flex;justify-content:space-between;background:#1e3a8a;color:#fff;padding:10px;border-radius:10px}</style></head>
+<body><div class="card">
+<div id="login"><h2 style="text-align:center;color:#1e3a8a">শহীদ জিয়াউর রহমান বালিকা উচ্চ বিদ্যালয়</h2><p style="text-align:center">নবম - গণিত - সেট ক - ৪০ মিনিট - ৩০ মার্ক</p>
+<input id="sName" placeholder="তোমার নাম লিখো"><input id="sRoll" placeholder="রোল নম্বর লিখো"><button onclick="start()">পরীক্ষা শুরু করো ▶</button></div>
+<div id="exam" class="hide"><div class="top"><span id="sname"></span><span id="timer">40:00</span><span id="qn"></span></div><div id="qtext" style="font-size:19px;font-weight:bold;margin:14px 0"></div><div id="opts"></div><div style="display:flex;gap:10px"><button onclick="prev()" style="background:#64748b">◀ আগেরটা</button><button onclick="next()">পরেরটা ▶</button></div><button onclick="submitExam()" style="background:#16a34a">Submit ✅</button></div>
+<div id="res" class="hide"></div></div>
+<script>
+const Q=[
+["3^(x-2)=2187 হলে, x কত?",["-9","-5","5","9"],3],
+["log_x 1/64 = -6 হলে, x কত?",["-2","-1/2","1/2","2"],3],
+["(x+3)(x-3)=16 হলে, x কত?",["±5","±4","4","5"],0],
+["x²=√3 x এর সমাধান সেট কোনটি?",["{0,√3}","{0,-√3}","{0,-3}","{0,3}"],0],
+["দশক স্থানীয় অঙ্ক এককের ৩ গুণ হলে, স্থান বিনিময় করলে কত হবে?",["11x","13x","30x","31x"],3],
+["পরিধির এক-চতুর্থাংশ কেন্দ্রে কত ডিগ্রি কোণ করে?",["180°","360°","90°","270°"],2],
+["বৃত্তে অন্তর্লিখিত সামান্তরিক একটি -",["রম্বস","আয়ত","বর্গ","ট্রাপিজিয়াম"],1],
+["কোনো ত্রিভুজে কয়টি বহিবৃত্ত আঁকা যায়?",["4","3","2","1"],1],
+["বৃত্তের বহিঃস্থ বিন্দু থেকে সর্বোচ্চ কয়টি স্পর্শক আঁকা যায়?",["1","2","3","4"],1],
+["দুই বৃত্ত ছেদ করলে সর্বোচ্চ কয়টি সাধারণ স্পর্শক?",["1টি","2টি","3টি","4টি"],1],
+["20 মিটার মই 30° কোণ করলে দেয়ালের উচ্চতা কত?",["10","12","20","40"],0],
+["BC=18 হলে AC কত?",["9","9√3","12√3","36"],1],
+["খুঁটি ও ছায়া সমান হলে অবনতি কোণ কত?",["30°","45°","60°","90°"],1],
+["a1x+b1y=c1, a2x+b2y=c2 কখন নির্ভরশীল?",["a1/a2≠b1/b2","a1/a2≠b1/b2=c1/c2","a1/a2=b1/b2=c1/c2","সব আলাদা"],2],
+["2x+y=8, 3x-2y=5 হলে (x,y) কত?",["(2,7)","(7,2)","(2,3)","(3,2)"],3],
+["ভগ্নাংশটি কত? লব+1=1/4, হর+1=1/2",["3/4","4/5","5/6","6/5"],1],
+["সমবাহু ত্রিভুজের বাহু 2 হলে ক্ষেত্রফল কত?",["√3","2√3","√3/8","√3/16"],0],
+["ত্রিভুজের বাহু 5,6,7 হলে ক্ষেত্রফল কত?",["15.7","15","14.7","13.7"],2],
+["সমকোণী ত্রিভুজের সূক্ষ্মকোণের পার্থক্য 8° হলে বৃহত্তম কোণ?",["41°","42°","45°","49°"],3],
+["ট্রাপিজিয়ামের বাহু 9,7 উচ্চতা 8 হলে ক্ষেত্রফল?",["24","64","96","506"],1],
+["সুষম পঞ্চভুজের কোণ কত?",["108°","60°","54°","36°"],0],
+["কোনটি বিচ্ছিন্ন চলক?",["বয়স","উচ্চতা","ওজন","জনসংখ্যা"],3],
+["প্রতি শ্রেণিতে যতগুলো উপাত্ত থাকে তাকে কি বলে?",["শ্রেণি সীমা","মধ্যবিন্দু","শ্রেণি সংখ্যা","শ্রেণি গণসংখ্যা"],3],
+["প্রচুরক কত? শ্রেণি 20-49, গণসংখ্যা 3,7,8,10,4,2",["36.25","38.75","41.67","55.00"],2],
+["3,8,6,0,5,8,3,7 এর গড় 5, মধ্যক 5.5, প্রচুরক 3 ও 8 - কোনটি সঠিক?",["i ও ii","i ও iii","ii ও iii","i,ii ও iii"],0],
+["⁴√x × x এর মান কোনটি?",["√x","x","x¹/⁴","³√x"],3],
+["log_9 3=1/2, 4^(2x+1)=2 হলে x=-1/4 - কোনটি সঠিক?",["i ও ii","ii ও iii","i ও iii","i,ii ও iii"],2],
+["OP=3, MN=8 হলে ON কত?",["3","4","5","7"],1],
+["50° কোণে সমকোণী ত্রিভুজে কোনটি সঠিক?",["ভূমি=লম্ব","ভূমি>লম্ব","ভূমি<লম্ব","ভূমি=অতিভুজ"],1],
+["শ্রেণি 31-80, গণসংখ্যা 5,8,12,9,6 - মধ্যকে n/2=20, Fm=12, Fc=15 - কোনটি সঠিক?",["i ও ii","ii ও iii","i ও iii","i,ii ও iii"],2]
+];
+let cur=0, ans=Array(Q.length).fill(-1), time=40*60, ti, myName="", myRoll="";
+function start(){
+  myName=document.getElementById("sName").value.trim();
+  myRoll=document.getElementById("sRoll").value.trim();
+  if(myName==""||myRoll==""){alert("নাম আর রোল দাও");return;}
+  document.getElementById("login").classList.add("hide");
+  document.getElementById("exam").classList.remove("hide");
+  document.getElementById("sname").textContent=myName+" | রোল: "+myRoll;
+  show();
+  ti=setInterval(()=>{time--;let m=Math.floor(time/60),s=time%60;document.getElementById("timer").textContent=m+":"+String(s).padStart(2,"0");if(time<=0)submitExam()},1000);
+}
+function show(){document.getElementById("qn").textContent=(cur+1)+"/"+Q.length;document.getElementById("qtext").textContent=(cur+1)+". "+Q[cur][0];document.getElementById("opts").innerHTML=Q[cur][1].map((o,i)=>`<div class="opt ${ans[cur]==i?"sel":""}" onclick="pick(${i})">${["ক","খ","গ","ঘ"][i]}. ${o}</div>`).join("");}
+function pick(i){ans[cur]=i;show();}
+function next(){if(cur<Q.length-1)cur++;show();}
+function prev(){if(cur>0)cur--;show();}
+function submitExam(){clearInterval(ti);let score=0;Q.forEach((q,i)=>{if(ans[i]==q[2])score++});document.getElementById("exam").classList.add("hide");let r=document.getElementById("res");r.classList.remove("hide");let h=`<h2 style="text-align:center">🎉 ${myName} | রোল: ${myRoll}<br><br>তুমি পেয়েছো <b style="font-size:38px;color:#1e3a8a">${score} / 30</b><br>${score>=10?"✅ পাশ করেছো!":"❌ ফেল"}</h2><button onclick="location.reload()">আবার পরীক্ষা দাও</button><h3>উত্তরপত্র:</h3>`;Q.forEach((q,i)=>{let ok=ans[i]==q[2];h+=`<div style="border-top:1px dashed #ccc;padding:10px 0"><b>${i+1}. ${q[0]}</b><br>তোমার উত্তর: ${ans[i]==-1?"দাও নাই":q[1][ans[i]]} ${ok?"✅":"❌"} | সঠিক: <b>${q[1][q[2]]}</b></div>`});r.innerHTML=h;window.scrollTo(0,0);}
+</script></body></html>
